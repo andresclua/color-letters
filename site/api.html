@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <meta name="theme-color" content="#0e0d12" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ColorLetters" />
+    <link rel="canonical" href="https://colorletters.js.org/api.html" />
+    <meta property="og:url" content="https://colorletters.js.org/api.html" />
+    <meta property="og:title" content="API · ColorLetters" />
+    <meta property="og:description" content="Split text into letters with Splitting.js and color every one of them." />
+    <meta property="og:image" content="https://colorletters.js.org/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="description" content="Split text into letters with Splitting.js and color every one of them. About 1.3 kB, with a Claude Code skill." />
+    <title>API · ColorLetters</title>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="./index.html" aria-label="ColorLetters home"><span>color</span><span>letters</span></a>
+    <nav class="nav__links">
+      <a href="./index.html">Home</a>
+      <a href="./examples.html">Examples</a>
+      <a href="./api.html">API</a>
+      <a href="https://github.com/andresclua/color-letters">GitHub</a>
+      <a href="https://www.npmjs.com/package/@andresclua/color-letters">npm</a>
+    </nav>
+  </header>
+  <main id="pagefold">
+    <section class="page-head">
+      <p class="eyebrow">API</p>
+      <h1 class="page-head__title" data-title>Everything it does</h1>
+      <p class="hero__sub">One class: seven options, four properties, two methods.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Constructor</h2>
+      <pre><code class="lang-js">import ColorLetters from '@andresclua/color-letters';
+
+const cl = new ColorLetters({
+  element: '[data-color-letters]',
+  color: '#ff4d6d',
+  charClass: 'c--char',
+  by: 'chars',
+  colors: ['#ff4d6d', '#ffd166', '#06d6a0'],
+  random: false,
+  ariaLabel: true,
+});</code></pre>
+      <h3 class="section__sub">Options</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>element</code></td><td>string · Element · NodeList · Element[]</td><td><code>'[data-color-letters]'</code></td><td>What to split. A selector matches every element on the page.</td></tr>
+            <tr><td><code>color</code></td><td>string</td><td>none</td><td>Any CSS color. Set as <code>--color-letters</code> on each element. Left unset if omitted.</td></tr>
+            <tr><td><code>charClass</code></td><td>string</td><td><code>'c--char'</code></td><td>Class added to every unit (letter or word).</td></tr>
+            <tr><td><code>by</code></td><td><code>'chars'</code> · <code>'words'</code></td><td><code>'chars'</code></td><td>Which spans get <code>charClass</code> and the palette colors.</td></tr>
+            <tr><td><code>colors</code></td><td>string[]</td><td>none</td><td>Palette. Each unit gets <code>--char-color</code>, cycling through the list. An empty array is ignored.</td></tr>
+            <tr><td><code>random</code></td><td>boolean</td><td><code>false</code></td><td>With <code>colors</code>, each unit gets a random palette color instead.</td></tr>
+            <tr><td><code>ariaLabel</code></td><td>boolean</td><td><code>true</code></td><td>Adds a visually hidden copy of the text and hides the split spans, so screen readers read words, not letters. Skipped when the element contains links, buttons or inputs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Properties and methods</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Member</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>elements</code></td><td>The split elements, as an array.</td></tr>
+            <tr><td><code>items</code></td><td>The spans that got <code>charClass</code>: letters, or words with <code>by: 'words'</code>.</td></tr>
+            <tr><td><code>chars</code></td><td>Every letter <code>&lt;span&gt;</code>, across all elements.</td></tr>
+            <tr><td><code>words</code></td><td>Every word <code>&lt;span&gt;</code>, across all elements.</td></tr>
+            <tr><td><code>setColor(color)</code></td><td>Sets <code>--color-letters</code> on every element.</td></tr>
+            <tr><td><code>destroy()</code></td><td>Restores the original HTML and removes the classes and variables it added. A new instance on the same element splits again.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">What lands in the DOM</h2>
+      <p class="section__text">Type below to see the markup a call produces.</p>
+      <div class="playground">
+        <div class="playground__controls">
+          <label>Text <input type="text" value="Hi!" maxlength="24" data-pg-text /></label>
+          <label>color <input type="color" value="#ff4d6d" data-pg-color /></label>
+          <label>charClass <input type="text" value="c--char" data-pg-class /></label>
+          <label>by <select data-pg-by><option>chars</option><option>words</option></select></label>
+          <label>colors <input type="text" value="" placeholder="red, #ffd166" data-pg-colors /></label>
+        </div>
+        <p class="playground__preview" data-pg-preview></p>
+        <pre><code class="lang-html" data-pg-out></code></pre>
+      </div>
+      <h3 class="section__sub">CSS variables</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variable</th><th>Set on</th><th>Set by</th></tr></thead>
+          <tbody>
+            <tr><td><code>--color-letters</code></td><td>element</td><td>ColorLetters (<code>color</code>, <code>setColor()</code>)</td></tr>
+            <tr><td><code>--char-color</code></td><td>each unit</td><td>ColorLetters (<code>colors</code>)</td></tr>
+            <tr><td><code>--char-index</code></td><td>each letter</td><td>Splitting</td></tr>
+            <tr><td><code>--char-total</code> · <code>--word-total</code></td><td>element</td><td>Splitting</td></tr>
+            <tr><td><code>--word-index</code></td><td>each word</td><td>Splitting</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Claude Code skill</p>
+      <h2 class="section__title">Use it with Claude</h2>
+      <p class="section__text">The package ships a skill, <code>color-letters</code>: a guide that helps Claude use the library in your project. Ask for an effect ("a hover trail on the hero title", "letters that fall on page change"), an option, a Nuxt or React setup, or why the colors do not show. It checks the version you have installed and never invents options.</p>
+      <div class="hero__actions">
+        <button class="install" data-copy="mkdir -p .claude/skills/color-letters &amp;&amp; cp -R node_modules/@andresclua/color-letters/skill/. .claude/skills/color-letters/"><span>$</span> copy the skill into .claude/skills <em>copy</em></button>
+      </div>
+      <pre><code class="lang-js">// what is inside
+skill/SKILL.md                  // rules + quick API
+skill/references/api.md         // options, properties, methods, variables, markup
+skill/references/recipes.md     // the 11 examples + Pagefold page transitions
+skill/references/frameworks.md  // vanilla, UMD, Vue/Nuxt, React/Next, Astro, WordPress
+skill/references/pitfalls.md    // symptom → cause → fix</code></pre>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Notes</h2>
+      <ul class="notes">
+        <li><strong>Browser only.</strong> Splitting reads <code>document</code> when it is imported. In Nuxt, Astro or Next, import it on the client.</li>
+        <li><strong>Screen readers.</strong> With <code>ariaLabel</code> (on by default) they read the original text once. It is skipped when the element holds links, buttons or inputs, because hiding those is worse than reading letter by letter.</li>
+        <li><strong>CDN / UMD.</strong> The UMD build expects <code>window.Splitting</code>: load Splitting first, then <code>color-letters.umd.cjs</code>.</li>
+        <li><strong>Nested markup</strong> such as <code>&lt;b&gt;</code> or <code>&lt;a&gt;</code> is kept; only the text inside is split.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>MIT · made by <a href="https://github.com/andresclua">andresclua</a> · letters split by <a href="https://splitting.js.org">Splitting.js</a></p>
+  </footer>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

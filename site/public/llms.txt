@@ -1,0 +1,22 @@
+# color-letters
+
+> @andresclua/color-letters (npm, MIT) splits text into letters or words with Splitting.js, adds a class to each one and sets CSS variables for color (`--color-letters` on the element, `--char-color` per letter from a palette). It paints nothing by itself: CSS or an animation library makes the effect. Browser only.
+
+Install: `npm install @andresclua/color-letters`
+
+```js
+import ColorLetters from '@andresclua/color-letters';
+const cl = new ColorLetters({ element: '.title', color: '#ff4d6d', colors: ['#ff4d6d', '#ffd166'] });
+cl.setColor('tomato'); cl.destroy();
+```
+
+## Options
+- `element` ('[data-color-letters]'), `color`, `charClass` ('c--char'), `by` ('chars' | 'words'), `colors` (palette), `random` (false), `ariaLabel` (true)
+
+## Properties and methods
+- `elements`, `items`, `chars`, `words`, `setColor(color)`, `destroy()`
+
+## Docs
+- [Full documentation](https://colorletters.js.org/llms-full.txt)
+- [Examples](https://colorletters.js.org/examples.html)
+- [API](https://colorletters.js.org/api.html)

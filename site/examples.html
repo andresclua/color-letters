@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <meta name="theme-color" content="#0e0d12" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ColorLetters" />
+    <link rel="canonical" href="https://colorletters.js.org/examples.html" />
+    <meta property="og:url" content="https://colorletters.js.org/examples.html" />
+    <meta property="og:title" content="Examples · ColorLetters" />
+    <meta property="og:description" content="Split text into letters with Splitting.js and color every one of them." />
+    <meta property="og:image" content="https://colorletters.js.org/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="description" content="Split text into letters with Splitting.js and color every one of them. About 1.3 kB, with a Claude Code skill." />
+    <title>Examples · ColorLetters</title>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="./index.html" aria-label="ColorLetters home"><span>color</span><span>letters</span></a>
+    <nav class="nav__links">
+      <a href="./index.html">Home</a>
+      <a href="./examples.html">Examples</a>
+      <a href="./api.html">API</a>
+      <a href="https://github.com/andresclua/color-letters">GitHub</a>
+      <a href="https://www.npmjs.com/package/@andresclua/color-letters">npm</a>
+    </nav>
+  </header>
+  <main id="pagefold">
+    <section class="page-head">
+      <p class="eyebrow">Examples</p>
+      <h1 class="page-head__title" data-title>Eleven ways to use it</h1>
+      <p class="hero__sub">Same call every time, different options and CSS. Move the sliders: the code below each demo follows.</p>
+      <nav class="toc" aria-label="Examples">
+        <a href="#trail">Hover trail</a><a href="#wave">Wave</a><a href="#palette">Palette</a><a href="#random">Random</a><a href="#gradient">Gradient</a><a href="#words">Words</a><a href="#reveal">Reveal</a><a href="#type">Typewriter</a><a href="#gsap">GSAP</a><a href="#picker">setColor()</a><a href="#destroy">destroy()</a>
+      </nav>
+    </section>
+
+    <section class="examples">
+      <article class="example" id="trail">
+        <div class="example__stage"><p class="demo demo--trail" data-demo="trail">Hover me slowly</p></div>
+        <div class="example__body">
+          <h2>01 · Hover trail</h2>
+          <p>Letters light up under the pointer and fade out behind it. The case it was born for.</p>
+          <div class="controls">
+            <label>color <input type="color" value="#ffd166" data-ctl="color" /></label>
+            <label>fade <input type="range" min="0.3" max="3" step="0.1" value="1.2" data-ctl="fade" data-unit="s" /><output>1.2s</output></label>
+          </div>
+          <pre><code class="lang-js" data-snip="trail-js"></code></pre>
+          <pre><code class="lang-css" data-snip="trail-css"></code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="wave">
+        <div class="example__stage"><p class="demo demo--wave" data-demo="wave">Rainbow wave</p></div>
+        <div class="example__body">
+          <h2>02 · Wave</h2>
+          <p>Splitting sets <code>--char-index</code> on each letter. Multiply it to delay a keyframe animation.</p>
+          <div class="controls">
+            <label>stagger <input type="range" min="20" max="200" step="10" value="80" data-ctl="stagger" data-unit="ms" /><output>80ms</output></label>
+          </div>
+          <pre><code class="lang-css" data-snip="wave-css"></code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="palette">
+        <div class="example__stage"><p class="demo demo--palette" data-demo="palette">Five colors, in order</p></div>
+        <div class="example__body">
+          <h2>03 · Palette</h2>
+          <p><code>colors</code> sets <code>--char-color</code> on each letter, cycling through the list.</p>
+          <pre><code class="lang-js">new ColorLetters({
+  element: '.title',
+  colors: ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#9b5de5'],
+});</code></pre>
+          <pre><code class="lang-css">.c--char { color: var(--char-color); }</code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="random">
+        <div class="example__stage"><p class="demo demo--palette" data-demo="random">Shuffle the deck</p><button class="chip" data-shuffle>Shuffle</button></div>
+        <div class="example__body">
+          <h2>04 · Random palette</h2>
+          <p>Add <code>random: true</code> and each letter picks a palette color at random. Create a new instance to shuffle again.</p>
+          <pre><code class="lang-js">let cl = new ColorLetters({ element: '.title', colors, random: true });
+
+button.addEventListener('click', () =&gt; {
+  cl.destroy();
+  cl = new ColorLetters({ element: '.title', colors, random: true });
+});</code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="gradient">
+        <div class="example__stage"><p class="demo demo--gradient" data-demo="gradient">Hue by index</p></div>
+        <div class="example__body">
+          <h2>05 · Gradient by index</h2>
+          <p>No palette needed: each letter gets its own hue from its position, spread with <code>--char-total</code>.</p>
+          <pre><code class="lang-css">.c--char {
+  color: oklch(78% 0.17
+    calc(var(--char-index) / var(--char-total) * 300));
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="words">
+        <div class="example__stage"><p class="demo demo--words" data-demo="words">One color per word, not per letter</p></div>
+        <div class="example__body">
+          <h2>06 · Words</h2>
+          <p><code>by: 'words'</code> puts the class and the palette on words. Hover them.</p>
+          <pre><code class="lang-js">new ColorLetters({ element: '.title', by: 'words', colors });</code></pre>
+          <pre><code class="lang-css">.c--char { display: inline-block; transition: color .3s, translate .3s; }
+.c--char:hover { color: var(--char-color); translate: 0 -0.1em; }</code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="reveal">
+        <div class="example__stage"><p class="demo demo--reveal" data-demo="reveal">Colors in on scroll</p><button class="chip" data-replay="reveal">Replay</button></div>
+        <div class="example__body">
+          <h2>07 · Reveal on scroll</h2>
+          <p>Toggle one class with an IntersectionObserver. The letters fill in one after another.</p>
+          <div class="controls">
+            <label>stagger <input type="range" min="20" max="200" step="10" value="50" data-ctl="stagger" data-unit="ms" /><output>50ms</output></label>
+          </div>
+          <pre><code class="lang-js">const cl = new ColorLetters({ element: '.title', color: '#06d6a0' });
+new IntersectionObserver(([e]) =&gt;
+  e.target.classList.toggle('is-in', e.isIntersecting)
+).observe(cl.elements[0]);</code></pre>
+          <pre><code class="lang-css" data-snip="reveal-css"></code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="type">
+        <div class="example__stage"><p class="demo demo--type is-playing" data-demo="type">Typed, letter by letter.</p><button class="chip" data-replay="type">Replay</button></div>
+        <div class="example__body">
+          <h2>08 · Typewriter</h2>
+          <p>Letters start hidden and appear on a delay from their index. Pure CSS once split.</p>
+          <pre><code class="lang-css">.c--char { opacity: 0; animation: type 0s forwards; }
+.is-playing .c--char { animation-delay: calc(var(--char-index) * 90ms); }
+@keyframes type { to { opacity: 1; color: var(--color-letters); } }</code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="gsap">
+        <div class="example__stage"><p class="demo demo--gsap" data-demo="gsap">Works with GSAP</p><button class="chip" data-replay="gsap">Replay</button></div>
+        <div class="example__body">
+          <h2>09 · GSAP</h2>
+          <p><code>cl.chars</code> is ready right after <code>new</code>, so hand it to any animation library.</p>
+          <pre><code class="lang-js">import gsap from 'gsap';
+
+const cl = new ColorLetters({ element: '.title', colors });
+gsap.from(cl.chars, {
+  yPercent: 110, rotate: 12, opacity: 0,
+  stagger: 0.04, ease: 'back.out(2)',
+});</code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="picker">
+        <div class="example__stage">
+          <p class="demo demo--picker" data-demo="picker">Pick a color</p>
+          <label class="chip chip--color"><input type="color" value="#4cc9f0" data-picker /> color</label>
+        </div>
+        <div class="example__body">
+          <h2>10 · setColor()</h2>
+          <p>Change the variable at any time, for example from a project color or a color picker.</p>
+          <pre><code class="lang-js">const cl = new ColorLetters({ element: '.title', color: '#4cc9f0' });
+input.addEventListener('input', () =&gt; cl.setColor(input.value));</code></pre>
+        </div>
+      </article>
+
+      <article class="example" id="destroy">
+        <div class="example__stage">
+          <p class="demo demo--toggle" data-demo="toggle">Split / unsplit</p>
+          <button class="chip" data-toggle>destroy()</button>
+        </div>
+        <div class="example__body">
+          <h2>11 · destroy()</h2>
+          <p>Puts the original HTML back and removes the variables. Create a new instance to split again.</p>
+          <pre><code class="lang-js">cl.destroy();
+cl = new ColorLetters({ element: '.title', color: '#9b5de5' });</code></pre>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>MIT · made by <a href="https://github.com/andresclua">andresclua</a> · letters split by <a href="https://splitting.js.org">Splitting.js</a></p>
+  </footer>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

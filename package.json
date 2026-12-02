@@ -1,0 +1,58 @@
+{
+    "name": "@andresclua/color-letters",
+    "private": false,
+    "version": "0.1.0",
+    "description": "Split text into letters with Splitting.js and give every letter a class and a color variable, ready to style or animate.",
+    "type": "module",
+    "main": "./dist/color-letters.umd.cjs",
+    "module": "./dist/color-letters.es.js",
+    "exports": {
+        ".": {
+            "import": "./dist/color-letters.es.js",
+            "require": "./dist/color-letters.umd.cjs"
+        }
+    },
+    "files": [
+        "dist",
+        "skill"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "prebuild:site": "cp README.md site/public/llms-full.txt",
+        "build:site": "vite build --mode site",
+        "preview": "vite preview --mode site",
+        "test": "node --test tests/*.test.mjs",
+        "prepublishOnly": "npm test && npm run build"
+    },
+    "dependencies": {
+        "splitting": "^1.1.0"
+    },
+    "devDependencies": {
+        "gsap": "^3.15.1",
+        "happy-dom": "^15.11.0",
+        "pagefold": "^0.4.1",
+        "vite": "^5.4.10"
+    },
+    "keywords": [
+        "animation",
+        "chars",
+        "claude-skill",
+        "color",
+        "dom",
+        "gsap",
+        "javascript",
+        "letters",
+        "splitting",
+        "text",
+        "text-animation"
+    ],
+    "author": "andresclua",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/andresclua/color-letters.git"
+    },
+    "bugs": "https://github.com/andresclua/color-letters/issues",
+    "homepage": "https://colorletters.js.org"
+}
