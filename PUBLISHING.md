@@ -50,5 +50,4 @@ npm publish --access public
 ## After each release
 
 - Bump `version` in `package.json` and add a line to the README if behaviour changed.
-- Deploy the site (the Netlify site is linked through the CLI, not to GitHub):
-  `npm run build:site && npx netlify-cli deploy --prod --dir dist-site --no-build`
+- `git push` to `main`: the Netlify site `color-letters` is connected to GitHub and rebuilds on its own.
