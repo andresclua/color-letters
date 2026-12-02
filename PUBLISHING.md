@@ -1,6 +1,7 @@
 # Publishing
 
-Steps that need your accounts (GitHub, Netlify, npm, js.org). Everything in the repo is ready.
+Done on 2026-12-02: GitHub repo, npm 0.1.0, Netlify site `color-letters` with the `colorletters.js.org` domain, js.org PR https://github.com/js-org/js.org/pull/13111 (pending review).
+The steps below are kept for reference.
 
 ## 1. GitHub
 
@@ -49,4 +50,5 @@ npm publish --access public
 ## After each release
 
 - Bump `version` in `package.json` and add a line to the README if behaviour changed.
-- `git push`: Netlify rebuilds the site.
+- Deploy the site (the Netlify site is linked through the CLI, not to GitHub):
+  `npm run build:site && npx netlify-cli deploy --prod --dir dist-site --no-build`
