@@ -69,7 +69,7 @@ A second instance on an element that is already split replaces the first one.
 
 ## Recipes
 
-The [examples page](https://colorletters.js.org/examples.html) has eleven of them with live controls. Three to start:
+The [examples page](https://colorletters.js.org/examples) has eleven of them with live controls. Three to start:
 
 ```css
 /* wave */

@@ -18,5 +18,5 @@ cl.setColor('tomato'); cl.destroy();
 
 ## Docs
 - [Full documentation](https://colorletters.js.org/llms-full.txt)
-- [Examples](https://colorletters.js.org/examples.html)
-- [API](https://colorletters.js.org/api.html)
+- [Examples](https://colorletters.js.org/examples)
+- [API](https://colorletters.js.org/api)

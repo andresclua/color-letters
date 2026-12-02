@@ -1,6 +1,6 @@
 # Recipes
 
-Each recipe is the JS call plus the CSS that makes the effect. All of them run on https://colorletters.js.org/examples.html. Adapt selectors, colors and timings to the project; keep the structure.
+Each recipe is the JS call plus the CSS that makes the effect. All of them run on https://colorletters.js.org/examples. Adapt selectors, colors and timings to the project; keep the structure.
 
 `PALETTE` below is any array of colors, for example `['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#9b5de5']`.
 
